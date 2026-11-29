@@ -1,0 +1,87 @@
+{
+  "name": "github-copilot-chat-archive",
+  "displayName": "GitHub Copilot Chat Archive",
+  "description": "Automatically archive local GitHub Copilot Chat sessions to a folder you choose.",
+  "version": "1.0.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/erikrs92/github-copilot-chat-archive.git"
+  },
+  "bugs": {
+    "url": "https://github.com/erikrs92/github-copilot-chat-archive/issues"
+  },
+  "homepage": "https://github.com/erikrs92/github-copilot-chat-archive#readme",
+  "publisher": "erikrs92",
+  "icon": "images/icon.png",
+  "author": {
+    "name": "erikrs92"
+  },
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Chat",
+    "AI"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "copilotChatArchive.chooseDestination",
+        "title": "Copilot Chat Archive: Choose Archive Folder"
+      },
+      {
+        "command": "copilotChatArchive.chooseUserDataDirectory",
+        "title": "Copilot Chat Archive: Choose VS Code Session Storage Folder"
+      }
+    ],
+    "configuration": {
+      "title": "Copilot Chat Archive",
+      "properties": {
+        "copilotChatArchive.destinationFolder": {
+          "type": "string",
+          "default": "~/Documents/CopilotChatStore/",
+          "scope": "application",
+          "description": "Absolute folder path where GitHub Copilot chat session JSONL files are archived."
+        },
+        "copilotChatArchive.scope": {
+          "type": "string",
+          "enum": [
+            "all",
+            "latest"
+          ],
+          "enumDescriptions": [
+            "Archive every Copilot chat session, including previous history.",
+            "Archive only the most recently modified session (the chat you are using)."
+          ],
+          "default": "all",
+          "scope": "application",
+          "description": "Which Copilot chat sessions to archive."
+        },
+        "copilotChatArchive.userDataDirectories": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "scope": "application",
+          "description": "Optional VS Code User data directories to scan. Leave empty to detect standard VS Code and Insiders locations. Use this for custom profiles, portable installs, or custom --user-data-dir paths."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -w -p ./",
+    "test": "npm run compile && node --test test/*.test.cjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.30",
+    "@types/vscode": "^1.100.0",
+    "typescript": "^5.8.3"
+  }
+}
