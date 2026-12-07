@@ -5,7 +5,7 @@ on:
     branches: [main, test]
     tags: ["v*"]
   pull_request:
-    branches: [main]
+    branches: [main, test]
 
 permissions:
   contents: read
