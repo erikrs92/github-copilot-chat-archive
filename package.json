@@ -80,7 +80,7 @@
     "test": "npm run compile && node --test test/*.test.cjs"
   },
   "devDependencies": {
-    "@types/node": "^22.15.30",
+    "@types/node": "^26.6.11",
     "@types/vscode": "^1.100.0",
     "typescript": "^5.8.3"
   }
